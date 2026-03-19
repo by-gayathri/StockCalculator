@@ -1,37 +1,42 @@
-# Stock Information CLI (Python Networking Project)
+# Stock Information App (Python Networking Project)
 
 ## Overview
 
-This project is a simple command-line Python application that retrieves real-time financial data for a given stock symbol. It demonstrates the use of Python for networking, API consumption, and error handling.
+This project is a Python-based application that retrieves real-time financial data for a given stock symbol. It demonstrates networking concepts, API usage, and error handling using Python.
 
-The program prompts the user to enter a stock symbol and displays key stock information including current price, company name, and price changes.
+The project includes a **web-based user interface built with Flask**, allowing users to interact with the application through a browser.
 
 ---
 
 ## Features
 
-* Accepts user input for stock symbols
+* Input a stock symbol via a web interface
 * Displays:
 
   * Current date and time
   * Full company name
   * Current stock price
-  * Price change (+/-)
-  * Percentage change (+/-)
-* Handles errors gracefully:
+  * Price change (+ / -)
+  * Percentage change (+ / -)
+* Color-coded results:
 
+  * Green for price increase
+  * Red for price decrease
+* Robust error handling:
+
+  * Empty input
   * Invalid stock symbols
-  * Network issues
-  * Missing or incomplete data
-* Continuous input loop until user exits
+  * No internet connection
+  * Timeout or API failures
 
 ---
 
 ## Technologies Used
 
 * Python 3
-* `yfinance` (Yahoo Finance API wrapper)
-* `requests` (for network error handling)
+* Flask (web framework)
+* yfinance (Yahoo Finance API wrapper)
+* requests (network handling)
 
 ---
 
@@ -40,110 +45,87 @@ The program prompts the user to enter a stock symbol and displays key stock info
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/stock-cli-project.git
+git clone https://github.com/by-gayathri/stock-cli-project.git
 cd stock-cli-project
 ```
 
-2. Install required dependencies:
+2. Install dependencies:
 
 ```bash
-pip install yfinance requests
+pip install flask yfinance requests
 ```
 
 ---
 
 ## Usage
 
-Run the program:
+Run the web application:
 
 ```bash
-python main.py
+python app.py
 ```
 
-Then enter a stock symbol when prompted:
+Open your browser and go to:
 
 ```text
-Please enter a symbol: ADBE
-Thu Mar 19 14:22:10 2026
-Adobe Inc. (ADBE)
-512.34 +3.21 (+0.63%)
-```
-
-To exit the program, type:
-
-```text
-exit
-```
-
-or
-
-```text
-quit
+http://127.0.0.1:5000
 ```
 
 ---
 
 ## Example
 
-**Input:**
-
-```text
-Please enter a symbol:
-AAPL
-```
+Enter a stock symbol (e.g., `AAPL`) in the input box.
 
 **Output:**
 
-```text
-Thu Mar 19 14:25:00 2026
-Apple Inc. (AAPL)
-175.23 +1.45 (+0.83%)
-```
+* Apple Inc. (AAPL)
+* Stock price
+* Value change (+/-)
+* Percentage change (+/-)
+* Current date and time
 
 ---
 
 ## Error Handling
 
-The program includes handling for:
+The application gracefully handles common issues:
 
-* Empty input
-* Invalid stock symbols
-* Network connection issues
-* API/data retrieval errors
-
-Example:
-
-```text
-Please enter a symbol: INVALID123
-Error: Invalid symbol or no market data found for 'INVALID123'.
-```
+| Scenario       | Message                                    |
+| -------------- | ------------------------------------------ |
+| Empty input    | "Please enter a stock symbol."             |
+| Invalid symbol | "Symbol not found or data unavailable."    |
+| No internet    | "No internet connection detected."         |
+| Timeout        | "The request timed out. Please try again." |
+| API error      | "Unable to retrieve stock data."           |
 
 ---
 
 ## Project Structure
 
-```
+```text
 stock-cli-project/
-│── main.py          # Main application script
-│── README.md        # Project documentation
+│── main.py            # CLI version (optional)
+│── app.py    # Flask web application
+│── README.md          # Documentation
 ```
 
 ---
 
 ## Notes
 
-* The application uses **yfinance**, which is an unofficial wrapper around Yahoo Finance.
-* Company names and stock prices are retrieved in real-time and may vary slightly depending on the data source.
+* The application uses **yfinance**, which is an unofficial Yahoo Finance API wrapper.
+* Stock data is retrieved in real-time and may vary slightly.
 * This project is intended for educational purposes.
 
 ---
 
 ## Future Improvements
 
-* Add graphical interface (GUI)
-* Support historical data and charts
-* Allow multiple stock comparisons
-* Add logging and configuration options
+* Add stock charts and history
+* Support multiple stock comparisons
+* Deploy to cloud (Heroku / Render)
+* Improve UI with frameworks like React
 
 ---
 
@@ -155,4 +137,4 @@ Gayathri
 
 ## License
 
-This project is for academic use and learning purposes.
+This project is for academic and learning purposes.
